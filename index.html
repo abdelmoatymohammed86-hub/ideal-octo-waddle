@@ -66,6 +66,16 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 figure{margin:14px 0}
 figure img{width:100%;display:block;border-radius:10px;border:1px solid #d6cdb3;padding:5px;cursor:zoom-in;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 figcaption{font-size:13px;color:#6b6a65;text-align:center;margin-top:7px}
+.toc{margin:10px 0 4px;background:#fffdf6;border:1px solid #e1d8bd;border-radius:12px;padding:10px 12px}
+.toch{font-weight:800;color:#0a2a5c;margin-bottom:6px}
+.toc-i{display:flex;align-items:center;gap:10px;width:100%;padding:8px 6px;border:0;border-top:1px dashed #e1d8bd;background:none;font:inherit;color:#141a26;text-align:start;cursor:pointer;line-height:1.5}
+.toc-i:first-of-type{border-top:0}
+.toc-i:active{background:#f3ecd2}
+.pn{flex:none;width:30px;height:30px;border-radius:50%;background:#071a3a;color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.part{display:flex;align-items:center;gap:10px;margin:26px 0 8px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#123a78,#071a3a);color:#fff;scroll-margin-top:12px}
+.part .pn{background:var(--cy);color:#04122b}
+.part .pt{flex:1;font-weight:800;line-height:1.5}
+.part .pv{flex:none;font-size:12.5px;font-weight:700;color:#fff;padding:3px 10px;border-radius:12px}
 .st{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0;padding:10px;background:#fffdf6;border:1px solid #e1d8bd;border-radius:12px}
 .stn{flex:none;width:32px;height:32px;border-radius:50%;background:#071a3a;color:#fff;font-weight:800;display:grid;place-items:center}
 .stt{flex:1 1 150px;min-width:0}
@@ -97,6 +107,21 @@ figcaption{font-size:13px;color:#6b6a65;text-align:center;margin-top:7px}
 .nbtn.back svg{transform:scaleX(-1)}
 .nbtn:not(:disabled):active{transform:translateY(2px);border-bottom-width:1px}
 .nbtn:disabled{opacity:.32;cursor:default}
+#pw{display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:20px}
+#pw.on{display:flex}
+.pwbox{width:min(92vw,360px);text-align:center;background:linear-gradient(180deg,#10305f,#0a2048);border:1px solid rgba(25,211,255,.45);border-radius:18px;padding:22px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 24px rgba(25,211,255,.25)}
+.pwico{width:56px;height:56px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;color:#021226;background:linear-gradient(#3fe6ff,#0aa6e6);box-shadow:0 0 16px rgba(25,211,255,.5)}
+.pwbox h3{margin:0 0 4px;font-size:20px;color:#fff}
+.pwbox p{margin:0 0 12px;color:#b6cff0;font-size:15px;line-height:1.6}
+#pwin{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(25,211,255,.45);background:#061630;color:#fff;font:inherit;font-size:22px;letter-spacing:6px;text-align:center;outline:0;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
+#pwin:focus{border-color:var(--cy);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),0 0 0 3px rgba(25,211,255,.25)}
+#pwerr{min-height:24px;margin:8px 0 4px;color:#ff8a8a;font-weight:700;font-size:15px}
+.pwbtns{display:flex;gap:10px}
+.pwbtns button{flex:1;padding:12px;border-radius:12px;border:0;border-bottom:3px solid #040f26;font:inherit;font-weight:800;cursor:pointer;color:#dff3ff;background:linear-gradient(#1a4586,#0d2a57)}
+.pwbtns #pwok{color:#021226;border-bottom-color:#0576a8;background:linear-gradient(#3fe6ff,#0aa6e6)}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.chip .lk{vertical-align:-2px;margin-inline-end:6px}
 #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9;overflow:auto;justify-content:center;align-items:flex-start;padding:10px}
 #lb.on{display:flex}
 #lb img{max-width:100%;height:auto;margin:auto;border-radius:10px}
@@ -170,9 +195,16 @@ figcaption{font-size:13px;color:#6b6a65;text-align:center;margin-top:7px}
 <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
 <div class="count" id="count"></div>
 <main id="list"></main>
-<div class="foot">FixTech · يعمل بدون إنترنت · الإصدار 32</div>
+<div class="foot">FixTech · يعمل بدون إنترنت · الإصدار 34</div>
 <div id="upd" role="button" tabindex="0">تم تحديث التطبيق — اضغط هنا لعرض النسخة الجديدة</div>
 </div>
+<div id="pw" role="dialog" aria-modal="true" aria-label="قسم محمي"><div class="pwbox" id="pwbox">
+<div class="pwico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+<h3>قسم محمي</h3><p>اكتب كلمة المرور (بالأرقام العربية) لفتح هذا القسم</p>
+<input id="pwin" type="password" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="••••• ">
+<div id="pwerr" aria-live="polite"></div>
+<div class="pwbtns"><button id="pwok" type="button">دخول</button><button id="pwcancel" type="button">إلغاء</button></div>
+</div></div>
 <div id="lb"><img alt=""></div>
 
 <script>
@@ -182,14 +214,24 @@ figcaption{font-size:13px;color:#6b6a65;text-align:center;margin-top:7px}
      {h:"عنوان"}  {sub:"عنوان فرعي"}  {p:"فقرة"}  {ul:["نقطة","نقطة"]}
      {note:"تنبيه"}  {link:"نص الزر", to:رقم_العطل}  {ol:["خطوة","خطوة"]}  {img:"اسم-الصورة.webp", cap:"وصف", w:"70%"}
 */
-const CATEGORIES = ["Power TSK","Incl","Relay Tsk","Relay Encl","Sensor Color","Vac"];
+const CATEGORIES = ["Power TSK","الأعطال","Relay Tsk","Relay Encl","Sensor Color","Vac","Kaizen","مدخلات تحت التنفيذ"];   // آخر قسم = أقصى الشمال دائمًا
+
+/* أقسام محمية بكلمة مرور (قفل خفيف داخل التطبيق: يمنع الفتح العادي فقط، والنص يبقى ظاهرًا لمن يقرأ الكود) */
+const LOCKED = {"مدخلات تحت التنفيذ":"23715"};
+const unlocked = new Set(); try{ JSON.parse(sessionStorage.getItem("fx-unlocked")||"[]").forEach(x=>unlocked.add(x)); }catch(e){}
+const isLocked = c => !!LOCKED[c] && !unlocked.has(c);
+/* رسالة القسم إذا كان فارغًا */
+const EMPTY = {"Kaizen":"قسم أفكار التحسين (Kaizen): لا توجد أفكار بعد.","مدخلات تحت التنفيذ":"لا توجد مدخلات بعد."};
 
 const SOLDER_NOTE = {note:"تنبيه: افصل الكهرباء قبل اللحام. الكوبري للاختبار فقط، وأزِله بعد الفحص ولا تشغّل الماكينة وهو موصول."};
 
 const FAULTS = [
-{ id:0, cat:"Incl", code:"Encl", level:"warn",
-  title:"شرح أعطال دائرة الانكليفمينت (إغلاق وفصل الدائرة)",
+{ id:0, cat:"الأعطال", code:"Encl", level:"danger",
+  title:"عطل الانكليفمينت",
+  keywords:["انكل","انكليفمينت","Encl","الجيك لا يغلق","الجيك قافل","اغلاق","فصل الدائرة","SAP 2304278"],
   blocks:[
+    {toc:true},
+    {part:1, title:"شرح أعطال دائرة الانكليفمينت (إغلاق وفصل الدائرة)", level:"warn"},
     {h:"أولًا: الإغلاق"},
     {p:"تنقسم المشكلة إلى حالتين: الجيك لا يغلق، أو الجيك قافل باستمرار."},
 
@@ -232,11 +274,8 @@ const FAULTS = [
          "استمرار الضغط على البروب، أو تلف البروب (stuck).","السويتش مأكسس."]},
     {img:"img-solenoid-elec.webp", cap:"الجزء الإلكتروني في السلونيد (داخل الإطار)"},
     {sub:"طريقة اكتشاف تلف كويل الريلاي"},
-    {ul:["اخبط على الكويل بأداة قوية عدة خبطات.","في حالة عدم فتح الانكل: افصل كابل الداتا والكهرباء وقم بتغيير الريلاي."]}
-  ]},
-
-{ id:1, cat:"Incl", code:"Encl", level:"danger", title:"سويتش الـ Encl",
-  blocks:[
+    {ul:["اخبط على الكويل بأداة قوية عدة خبطات.","في حالة عدم فتح الانكل: افصل كابل الداتا والكهرباء وقم بتغيير الريلاي."]},
+    {part:2, title:"سويتش الـ Encl", level:"danger"},
     {h:"الحالة"},
     {ul:["لابد من سلامة الكاب","جميع أطراف التوصيل جيدة"]},
     {h:"طريقة الفحص"},
@@ -244,20 +283,14 @@ const FAULTS = [
     SOLDER_NOTE,
     {img:"img-switch.webp", cap:"السويتش"},
     {h:"الأسباب المحتملة"},
-    {ul:["قطع في الليد الموصل","كسر الكاب","السويتش stuck","الكاب استك أو أحد أطراف التوصيل مفصول","السويتش مأكسس (عند عدم فصل الدائرة)"]}
-  ]},
-
-{ id:2, cat:"Incl", code:"Encl", level:"danger", title:"بروب الـ Encl",
-  blocks:[
+    {ul:["قطع في الليد الموصل","كسر الكاب","السويتش stuck","الكاب استك أو أحد أطراف التوصيل مفصول","السويتش مأكسس (عند عدم فصل الدائرة)"]},
+    {part:3, title:"بروب الـ Encl", level:"danger"},
     {h:"طريقة الفحص والحل"},
     {p:"اعمل كوبري على نقطتي التوصيل. إذا أُغلقت الدائرة فالعطل في البروب ويتم تغييره في الحال."},
     {h:"إذا كان الجيك قافل باستمرار"},
-    {ul:["استمرار الضغط على البروب","تلف البروب (stuck)"]}
-  ]},
-
-{ id:3, cat:"Incl", code:"Encl", level:"danger", title:"ريليهات الـ Encl",
-  models:["SAP 2304278 (PL1)"],
-  blocks:[
+    {ul:["استمرار الضغط على البروب","تلف البروب (stuck)"]},
+    {part:4, title:"ريليهات الـ Encl", level:"danger"},
+    {p:"الموديل: SAP 2304278 (PL1)"},
     {h:"طريقة الفحص والحل"},
     {ul:["اضغط على كويل الريلاي. إذا أُغلقت الدائرة فالعطل هو قطع في توصيلات الكهرباء أو الأرضي الموصلة للريلاي.",
          "اعمل كوبري على طرفي الأرضي الموصل لبروب الانكليفمينت والكويل. إذا أُغلقت الدائرة فلا بد من تغيير الريلاي."]},
@@ -268,32 +301,20 @@ const FAULTS = [
     {h:"إذا كان الجيك قافل باستمرار"},
     {ul:["تلف كويل الريلاي"]},
     {sub:"طريقة اكتشاف تلف كويل الريلاي"},
-    {ul:["اخبط على الكويل بأداة قوية عدة خبطات.","في حالة عدم فتح الانكل: افصل كابل الداتا والكهرباء وقم بتغيير الريلاي."]}
-  ]},
-
-{ id:4, cat:"Incl", code:"Encl", level:"ok", title:"سلونيد الـ Encl",
-  blocks:[
+    {ul:["اخبط على الكويل بأداة قوية عدة خبطات.","في حالة عدم فتح الانكل: افصل كابل الداتا والكهرباء وقم بتغيير الريلاي."]},
+    {part:5, title:"سلونيد الـ Encl", level:"ok"},
     {h:"إذا كان الجيك قافل باستمرار"},
     {ul:["تلف الجزء الإلكتروني في السلونيد"]},
     {img:"img-solenoid-air.webp", cap:"السلونيد — الزر الأزرق المحدد"},
-    {img:"img-solenoid-elec.webp", cap:"الجزء الإلكتروني في السلونيد (داخل الإطار)"}
-  ]},
-
-{ id:5, cat:"Incl", code:"DIODE", level:"warn", title:"دايود",
-  blocks:[
+    {img:"img-solenoid-elec.webp", cap:"الجزء الإلكتروني في السلونيد (داخل الإطار)"},
+    {part:6, title:"دايود", level:"warn"},
     {h:"إذا كان الجيك قافل باستمرار"},
-    {ul:["تلف الدايود يمنع فتح الدائرة"]}
-  ]},
-
-{ id:6, cat:"Incl", code:"Air", level:"ok", title:"سلونيد الـ Air",
-  blocks:[
+    {ul:["تلف الدايود يمنع فتح الدائرة"]},
+    {part:7, title:"سلونيد الـ Air", level:"ok"},
     {h:"طريقة الفحص (الجيك لا يغلق)"},
     {p:"اضغط على الجزء الملوّن (الزر الأزرق المحدد في الصورة) وحرّك السلونيد للتأكد من كفاءته."},
-    {img:"img-solenoid-air.webp", cap:"سلونيد الهواء — الزر الأزرق المحدد للفحص"}
-  ]},
-
-{ id:7, cat:"Incl", code:"Air", level:"ok", title:"وصلة الـ Air",
-  blocks:[
+    {img:"img-solenoid-air.webp", cap:"سلونيد الهواء — الزر الأزرق المحدد للفحص"},
+    {part:8, title:"وصلة الـ Air", level:"ok"},
     {h:"طريقة الفحص (الجيك لا يغلق)"},
     {ul:["تأكد من عدم وجود تسريب هواء","تأكد من عدم وجود كتم في خرطوم دخول الهواء للجيك"]}
   ]},
@@ -609,7 +630,7 @@ let activeCat = "ALL", query = "", openId = null, autoOpen = false;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/چ/g,"ج").replace(/ڤ/g,"ف").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
-const textOf = f => [f.title,f.code,f.cat,...(f.models||[]),...(f.keywords||[]),...(f.blocks||[]).flatMap(b=>[b.h,b.sub,b.p,b.note,b.link,b.cap,...(b.t||[]),b.hl,...(b.cmp||[]).flatMap(r=>[r.k,r.ca,r.fa,r.em]),...(b.ul||[]),...(b.ol||[])])].filter(Boolean).join(" ");
+const textOf = f => [f.title,f.code,f.cat,...(f.models||[]),...(f.keywords||[]),...(f.blocks||[]).flatMap(b=>[b.h,b.sub,b.p,b.note,b.link,b.cap,b.title,...(b.t||[]),b.hl,...(b.cmp||[]).flatMap(r=>[r.k,r.ca,r.fa,r.em]),...(b.ul||[]),...(b.ol||[])])].filter(Boolean).join(" ");
 
 /* ---- محرك البحث: يبحث في كل الأقسام ويفهم الجمع والمرادفات ---- */
 const STOP = new Set(["ال","اعطال","عطل","اعراض","عرض","مشكله","حل","سبب","في","من","علي","على","عن","ب","ل"]);
@@ -639,6 +660,8 @@ const rich = s => esc(s).replace(/\[\[(g\d)\]\]/g,(m,k)=>`<img class="gl" alt=""
 const stepHTML = b => `<div class="st"><div class="stn">${+b.st}</div><div class="stt">${(b.t||[]).map(x=>`<p>${rich(x)}</p>`).join("")}</div>${b.shot?`<img class="stimg" alt="" src="${esc(IMGS[b.shot]||b.shot)}">`:""}${b.hl?`<div class="hl">${rich(b.hl)}</div>`:""}</div>`;
 function renderBlocks(arr){
   return arr.map(b =>
+    b.toc ? `<div class="toc"><div class="toch">محتويات الفرع</div>${arr.filter(x=>x.part).map(x=>`<button class="toc-i" type="button" data-go="${+x.part}"><span class="pn">${+x.part}</span><span>${esc(x.title)}</span></button>`).join("")}</div>` :
+    b.part ? `<div class="part" data-part="${+b.part}"><span class="pn">${+b.part}</span><span class="pt">${esc(b.title)}</span>${b.level&&LABELS[b.level]?`<span class="pv" style="background:${COLORS[b.level]}">${LABELS[b.level]}</span>`:""}</div>` :
     b.cmp ? `<div class="cmp">${b.cmp.map(r=>`<div class="cr"><div class="ck">${esc(r.k)}</div>${[["CA","ca"],["FA","fa"],["EMDEP CA51","em"]].map(([n,c])=>`<div class="cl"><span class="ct t-${c}">${n}</span><span class="cv">${esc(r[c])}</span></div>`).join("")}</div>`).join("")}</div>` :
     b.st  ? stepHTML(b) :
     b.h   ? `<h3>${esc(b.h)}</h3>` :
@@ -651,16 +674,20 @@ function renderBlocks(arr){
     b.img ? `<figure><img ${b.w?`style="width:${esc(b.w)};margin:0 auto"`:""} src="${esc(IMGS[b.img]||b.img)}" alt="${esc(b.cap||"")}" loading="lazy">${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:""}</figure>` : ""
   ).join("");
 }
+const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function renderChips(){
-  const all = [["ALL","الكل",true], ...CATEGORIES.map(c => [c,c,false])];
-  $("#chips").innerHTML = all.map(([v,l,ar]) =>
-    `<button class="chip ${ar?'ar':''}" data-v="${esc(v)}" aria-pressed="${v===activeCat}">${esc(l)}</button>`).join("");
+  const all = [["ALL","الكل"], ...CATEGORIES.map(c => [c,c])];
+  $("#chips").innerHTML = all.map(([v,l]) => {
+    const ar = /[\u0600-\u06FF]/.test(l), lk = isLocked(v);
+    return `<button class="chip ${ar?'ar':''}${lk?' locked':''}" data-v="${esc(v)}" aria-pressed="${v===activeCat}">${lk?LOCK_SVG:""}${esc(l)}</button>`;
+  }).join("");
 }
 function render(){
   const qt = qTokens(query), searching = qt.length>0;
+  const vis = FAULTS.filter(f => !isLocked(f.cat));
   const rows = searching
-    ? FAULTS.map(f=>({f,s:score(f,qt)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.f.id-b.f.id).map(x=>x.f)
-    : FAULTS.filter(f => activeCat==="ALL" || f.cat===activeCat);
+    ? vis.map(f=>({f,s:score(f,qt)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.f.id-b.f.id).map(x=>x.f)
+    : vis.filter(f => activeCat==="ALL" || f.cat===activeCat);
   if(autoOpen){ if(searching && rows.length===1) openId=rows[0].id; autoOpen=false; }
   $("#chips").classList.toggle("off",searching);
   $("#count").textContent = rows.length + " نتيجة" + (searching ? " في كل الأقسام" : "");
@@ -678,12 +705,32 @@ function render(){
         ${f.models&&f.models.length ? renderBlocks([{h:"الموديلات"},{ul:f.models}]) : ""}
         ${f.blocks&&f.blocks.length ? renderBlocks(f.blocks) : `<p class="todo">لم تُضف تفاصيل هذا العطل بعد.</p>`}
       </div></article>`;
-  }).join("") : `<div class="empty">لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».</div>`;
+  }).join("") : `<div class="empty">${searching ? "لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل»." : (EMPTY[activeCat] || "لا توجد فروع في هذا القسم بعد.")}</div>`;
 }
-$("#chips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; activeCat=b.dataset.v; openId=null; query=""; $("#q").value=""; $("#sbox").classList.remove("has"); renderChips(); render(); commit(); });
+function selectCat(v){ activeCat=v; openId=null; query=""; $("#q").value=""; $("#sbox").classList.remove("has"); renderChips(); render(); commit(); }
+$("#chips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; const v=b.dataset.v; if(isLocked(v)){ askPw(v,()=>selectCat(v)); return; } selectCat(v); });
+
+/* ---- نافذة كلمة المرور ---- */
+let pwCat=null, pwCb=null;
+const digits = s => s.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x0660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x06F0).replace(/\s+/g,"");
+function askPw(cat,cb){ pwCat=cat; pwCb=cb; $("#pwin").value=""; $("#pwerr").textContent=""; $("#pw").classList.add("on"); setTimeout(()=>$("#pwin").focus(),60); }
+function tryPw(){
+  if(digits($("#pwin").value)===LOCKED[pwCat]){
+    unlocked.add(pwCat); try{ sessionStorage.setItem("fx-unlocked",JSON.stringify([...unlocked])); }catch(e){}
+    $("#pw").classList.remove("on"); const cb=pwCb; pwCb=null; renderChips(); if(cb) cb();
+  } else {
+    $("#pwerr").textContent="كلمة المرور غير صحيحة"; $("#pwin").value=""; const b=$("#pwbox"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); $("#pwin").focus();
+  }
+}
+$("#pwok").addEventListener("click", tryPw);
+$("#pwin").addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); tryPw(); } });
+$("#pwcancel").addEventListener("click", () => { $("#pw").classList.remove("on"); pwCb=null; });
+$("#pw").addEventListener("click", e => { if(e.target.id==="pw"){ $("#pw").classList.remove("on"); pwCb=null; } });
 $("#list").addEventListener("click", e => {
   const im=e.target.closest("figure img, .stimg");
   if(im){ $("#lb img").src=im.src; $("#lb").classList.add("on"); return; }
+  const tg=e.target.closest(".toc-i");
+  if(tg){ const el=document.querySelector('.card.open .part[data-part="'+tg.dataset.go+'"]'); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); return; }
   const lk=e.target.closest(".lnk");
   if(lk){ openCard(+lk.dataset.to); return; }
   const b=e.target.closest(".head"); if(!b) return; const id=+b.dataset.id; openId = openId===id?null:id; render(); commit();
@@ -695,6 +742,7 @@ $("#clr").addEventListener("click", () => { query=""; openId=null; $("#q").value
 
 function openCard(id){
   const f=FAULTS.find(x=>x.id===id); if(!f) return;
+  if(isLocked(f.cat)){ askPw(f.cat,()=>openCard(id)); return; }
   const y=window.scrollY||0;
   activeCat=f.cat; query=""; openId=id; $("#q").value=""; $("#sbox").classList.remove("has");
   renderChips(); render(); commit(y);
